@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Panel de operaciones</h2>
+<div class="stats">
+  <div class="card"><small>Usuarios</small><strong>{{ stats['usuarios'] }}</strong></div>
+  <div class="card"><small>Operaciones</small><strong>{{ stats['operaciones'] }}</strong></div>
+  <div class="card"><small>Volumen</small><strong>{{ stats['volumen']|soles }}</strong></div>
+</div>
+<form method="post" action="{{ url_for('admin.diagnostics') }}" class="card form">
+  <label>Diagnóstico de conectividad (host del procesador de pagos)
+    <input name="host" placeholder="pagos.ejemplo.pe">
+  </label>
+  <button class="btn ghost">Probar conexión</button>
+</form>
+{% if output is not none %}
+<pre class="card console">{{ output }}</pre>
+{% endif %}
+{% endblock %}

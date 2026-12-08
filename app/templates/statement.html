@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Estado de cuenta</h2>
+<div class="stats two">
+  <div class="card"><small>Ingresos</small><strong class="in">{{ total_in|soles }}</strong></div>
+  <div class="card"><small>Egresos</small><strong class="out">{{ total_out|soles }}</strong></div>
+</div>
+<div class="chips">
+  <a class="chip" href="?orden=fecha&dir=desc">Más recientes</a>
+  <a class="chip" href="?orden=monto&dir=desc">Mayor monto</a>
+  <a class="chip" href="?orden=monto&dir=asc">Menor monto</a>
+</div>
+<div class="card list">
+  {% for m in rows %}{% include "_movement_row.html" %}{% else %}
+  <p class="muted center">Sin movimientos.</p>
+  {% endfor %}
+</div>
+{% endblock %}

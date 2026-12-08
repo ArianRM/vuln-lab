@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+{% set incoming = mov['receiver_id'] == g.user['id'] %}
+<div class="receipt card">
+  <div class="check {{ 'in' if incoming else 'out' }}">{{ '↓' if incoming else '↑' }}</div>
+  <p class="muted">{{ 'Recibiste de' if incoming else 'Chaskeaste a' }}</p>
+  <h2>{{ mov['sender_name'] if incoming else mov['receiver_name'] }}</h2>
+  <p class="amount">{{ mov['amount']|soles }}</p>
+  {{ note }}
+  <dl>
+    <dt>Fecha</dt><dd>{{ mov['created_at'] }}</dd>
+    <dt>N.º de operación</dt><dd>{{ '%08d' % mov['id'] }}</dd>
+    <dt>Celular</dt><dd>*** *** {{ (mov['sender_phone'] if incoming else mov['receiver_phone'])[-3:] }}</dd>
+  </dl>
+  <a class="btn ghost" href="{{ url_for('receipts.build_receipt', movement_id=mov['id']) }}">Descargar constancia</a>
+</div>
+{% endblock %}

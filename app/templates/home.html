@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="balance-card">
+  <p>Hola, {{ g.user['name'].split()[0] }} 👋</p>
+  <small>Saldo disponible</small>
+  <h2>{{ g.user['balance']|soles }}</h2>
+  <div class="actions">
+    <a href="{{ url_for('wallet.send') }}"><span>➤</span>Chaskear</a>
+    <a href="{{ url_for('profile.exchange_rate') }}"><span>$</span>Tipo de cambio</a>
+    <a href="{{ url_for('reports.statement') }}"><span>▤</span>Estado de cuenta</a>
+    {% if g.user['is_admin'] %}<a href="{{ url_for('admin.dashboard') }}"><span>⚙</span>Admin</a>{% endif %}
+  </div>
+</div>
+
+<div class="section-title">
+  <h3>Últimos movimientos</h3>
+  <a href="{{ url_for('wallet.history') }}">Ver todos</a>
+</div>
+<div class="card list">
+  {% for m in movements %}{% include "_movement_row.html" %}{% else %}
+  <p class="muted center">Aún no tienes movimientos.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% set incoming = m['receiver_id'] == g.user['id'] %}
+<a class="mov" href="{{ url_for('wallet.movement_detail', movement_id=m['id']) }}">
+  <span class="dot {{ 'in' if incoming else 'out' }}">{{ (m['sender_name'] if incoming else m['receiver_name'])[:1] }}</span>
+  <span class="who">
+    <strong>{{ m['sender_name'] if incoming else m['receiver_name'] }}</strong>
+    <small>{{ m['message'] or 'Sin mensaje' }} · {{ m['created_at'][:16] }}</small>
+  </span>
+  <span class="amt {{ 'in' if incoming else 'out' }}">{{ '+' if incoming else '-' }} {{ m['amount']|soles }}</span>
+</a>

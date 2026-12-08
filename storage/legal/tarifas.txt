@@ -1,0 +1,4 @@
+CHASKI - Tarifas (demo)
+
+Envíos entre usuarios: S/ 0.00
+Límite por operación: S/ 500.00

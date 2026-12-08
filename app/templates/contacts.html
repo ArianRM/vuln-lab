@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Contactos</h2>
+<div class="card list">
+  {% for c in contacts %}
+  <a class="mov" href="{{ url_for('wallet.send', phone=c['phone']) }}">
+    <span class="dot in">{{ c['name'][:1] }}</span>
+    <span class="who"><strong>{{ c['name'] }}</strong><small>{{ c['phone'] }}</small></span>
+    <span class="amt">➤</span>
+  </a>
+  {% else %}
+  <p class="muted center">Aún no tienes contactos.</p>
+  {% endfor %}
+</div>
+<form method="post" enctype="multipart/form-data" class="card form">
+  <label>Importar contactos (.yaml)
+    <input type="file" name="archivo" accept=".yaml,.yml">
+  </label>
+  <p class="muted small">Formato: una lista con <code>nombre</code> y <code>celular</code>.</p>
+  <button class="btn ghost">Importar</button>
+</form>
+{% endblock %}

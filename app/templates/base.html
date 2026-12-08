@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaski · Tu billetera</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <main class="phone">
+    {% if g.user %}
+    <header class="topbar">
+      <a href="{{ url_for('wallet.home') }}" class="brand">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="32" height="32">
+        <span>chaski</span>
+      </a>
+      <a href="{{ url_for('profile.profile') }}" class="avatar" title="Mi perfil">{{ g.user['name'][:1] }}</a>
+    </header>
+    {% endif %}
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="toasts">{% for m in messages %}<div class="toast">{{ m }}</div>{% endfor %}</div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="screen">{% block content %}{% endblock %}</section>
+
+    {% if g.user %}
+    <nav class="tabbar">
+      <a href="{{ url_for('wallet.home') }}" class="{{ 'on' if request.endpoint == 'wallet.home' }}"><span>⌂</span>Inicio</a>
+      <a href="{{ url_for('wallet.history') }}" class="{{ 'on' if request.endpoint and request.endpoint.startswith('wallet.history') }}"><span>☰</span>Movimientos</a>
+      <a href="{{ url_for('wallet.send') }}" class="fab" aria-label="Chaskear"><span>➤</span></a>
+      <a href="{{ url_for('contacts.contacts') }}" class="{{ 'on' if request.endpoint == 'contacts.contacts' }}"><span>☺</span>Contactos</a>
+      <a href="{{ url_for('auth.logout') }}"><span>⎋</span>Salir</a>
+    </nav>
+    {% endif %}
+  </main>
+</body>
+</html>

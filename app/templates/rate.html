@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Tipo de cambio</h2>
+<div class="card center">
+  {% if rate %}
+    <p class="muted">1 dólar americano equivale a</p>
+    <p class="amount">S/ {{ '%.3f' % rate }}</p>
+  {% else %}
+    <p class="muted">No pudimos obtener el tipo de cambio en este momento.</p>
+  {% endif %}
+</div>
+{% endblock %}

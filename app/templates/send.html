@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Chaskear</h2>
+<form method="post" class="card form">
+  <label>Celular del destinatario
+    <input name="phone" inputmode="numeric" maxlength="9" value="{{ phone }}" placeholder="9 dígitos" required>
+  </label>
+  {% if contacts %}
+  <div class="chips">
+    {% for c in contacts %}
+    <a class="chip" href="{{ url_for('wallet.send', phone=c['phone']) }}">{{ c['name'] }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <label>Monto
+    <div class="money"><span>S/</span><input name="amount" type="number" step="0.01" min="0.01" max="500" placeholder="0.00" required></div>
+  </label>
+  <label>Mensaje (opcional)
+    <input name="message" maxlength="60" placeholder="¿Para qué es?">
+  </label>
+  <button class="btn">Chaskear ahora</button>
+  <p class="muted center small">Hasta S/ 500 por operación · Sin comisión</p>
+</form>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="Chaski" width="88" height="88">
+  <h1>chaski</h1>
+  <p>Envía y recibe plata al toque, solo con un número de celular.</p>
+</div>
+<form method="post" class="card form">
+  <label>Celular
+    <input name="phone" inputmode="numeric" maxlength="9" placeholder="999 111 222" required autofocus>
+  </label>
+  <label>Clave de 4 dígitos
+    <input name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required>
+  </label>
+  <button class="btn">Ingresar</button>
+  <p class="muted center">¿No tienes cuenta? <a href="{{ url_for('auth.register') }}">Créala aquí</a></p>
+</form>
+<p class="muted center small">
+  <a href="{{ url_for('receipts.legal', doc='terminos.txt') }}">Términos</a> ·
+  <a href="{{ url_for('receipts.legal', doc='privacidad.txt') }}">Privacidad</a> ·
+  <a href="{{ url_for('receipts.legal', doc='tarifas.txt') }}">Tarifas</a>
+</p>
+{% endblock %}

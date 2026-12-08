@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Movimientos</h2>
+<form class="search" action="{{ url_for('wallet.history') }}">
+  <input name="q" value="{{ q }}" placeholder="Buscar por mensaje…">
+  <button class="btn small">Buscar</button>
+</form>
+<form class="search" action="{{ url_for('wallet.history_by_amount') }}">
+  <input name="min" inputmode="numeric" value="{{ low or '' }}" placeholder="Monto mín.">
+  <input name="max" inputmode="numeric" value="{{ high or '' }}" placeholder="Monto máx.">
+  <button class="btn small ghost">Filtrar</button>
+</form>
+<div class="card list">
+  {% for m in movements %}{% include "_movement_row.html" %}{% else %}
+  <p class="muted center">No encontramos movimientos.</p>
+  {% endfor %}
+</div>
+{% endblock %}

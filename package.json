@@ -1,0 +1,19 @@
+{
+  "name": "chaski-receipt-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Genera constancias HTML de Chaski a partir de plantillas",
+  "main": "tools/receipt-renderer/index.js",
+  "scripts": {
+    "render": "node tools/receipt-renderer/index.js",
+    "lint": "node tools/receipt-renderer/check.js"
+  },
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15",
+    "moment": "2.29.1"
+  },
+  "devDependencies": {
+    "minimist": "1.2.0"
+  }
+}

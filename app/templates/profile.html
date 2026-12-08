@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Mi perfil</h2>
+<div class="card profile">
+  {% if avatar_data %}
+    <img class="big-avatar" src="{{ avatar_data }}" alt="Foto de perfil">
+  {% else %}
+    <div class="big-avatar">{{ g.user['name'][:1] }}</div>
+  {% endif %}
+  <h3>{{ g.user['name'] }}</h3>
+  <p class="muted">Celular {{ g.user['phone'] }}</p>
+</div>
+<form method="post" class="card form">
+  <label>Foto de perfil desde una URL
+    <input name="avatar_url" type="url" value="{{ g.user['avatar_url'] or '' }}" placeholder="https://…/foto.png">
+  </label>
+  <button class="btn">Actualizar foto</button>
+</form>
+{% endblock %}
