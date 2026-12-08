@@ -186,3 +186,5 @@ body {
 .center { text-align: center; }
 .small { font-size: 12px; }
 code { background: var(--violet-100); padding: 1px 5px; border-radius: 6px; }
+
+.promo { display: block; text-decoration: none; color: var(--violet-900); background: linear-gradient(135deg, #dcfaf4, var(--violet-100)); font-size: 14px; font-weight: 500; }
