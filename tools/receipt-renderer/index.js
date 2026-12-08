@@ -14,9 +14,20 @@ app.post("/render", (req, res) => {
   res.type("html").send(compiled(req.body.datos || {}));
 });
 
+function deepMerge(target, source) {
+  for (const key in source) {
+    if (source[key] && typeof source[key] === "object") {
+      if (!target[key]) target[key] = {};
+      deepMerge(target[key], source[key]);
+    } else {
+      target[key] = source[key];
+    }
+  }
+  return target;
+}
+
 app.post("/preferencias", (req, res) => {
-  const prefs = {};
-  _.merge(prefs, req.body);
+  const prefs = deepMerge({}, req.body);
   res.json({ ok: true, prefs });
 });
 

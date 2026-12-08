@@ -1,7 +1,8 @@
-from flask import Blueprint, g, render_template, request
+import sqlite3
+
+from flask import Blueprint, current_app, g, render_template, request
 
 from .auth import login_required
-from .db import get_db
 
 bp = Blueprint("reports", __name__)
 
@@ -20,7 +21,10 @@ def statement():
         "WHERE m.sender_id = ? OR m.receiver_id = ? "
         "ORDER BY " + column + " " + direction
     )
-    rows = get_db().execute(sql, (g.user["id"], g.user["id"])).fetchall()
+    conn = sqlite3.connect(current_app.config["DATABASE"])
+    conn.row_factory = sqlite3.Row
+    rows = conn.execute(sql, (g.user["id"], g.user["id"])).fetchall()
+    conn.close()
     total_in = sum(r["amount"] for r in rows if r["receiver_id"] == g.user["id"])
     total_out = sum(r["amount"] for r in rows if r["sender_id"] == g.user["id"])
     return render_template("statement.html", rows=rows, total_in=total_in, total_out=total_out)

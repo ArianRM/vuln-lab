@@ -1,5 +1,7 @@
-"""Ejemplo de configuración para correr Chaski en tu máquina. Copia este archivo y cambia los valores."""
+"""Ejemplo mínimo para correr Chaski con tu propia configuración. Cambia los valores antes de usarlo."""
 
-SECRET_KEY = "changeme-dev-secret-key"
-DATABASE = "instance/chaski.db"
-PAYMENT_GATEWAY_TOKEN = "sk_test_example_0000000000000000"
+from flask import Flask
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = "dev-only-4f8a2c9e7b1d3f6a0c5e"
+app.config["DATABASE"] = "instance/chaski.db"
