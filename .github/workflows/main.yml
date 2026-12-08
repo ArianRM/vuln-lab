@@ -41,16 +41,10 @@ jobs:
         run: snyk test --all-projects --skip-unresolved --json-file-output=snyk-sca.json
         continue-on-error: true
 
-      # Solo en main: publica SCA y SAST en el panel de Snyk.
-      # Los dos usan la misma --remote-repo-url para quedar bajo un único target.
-      - name: Snyk monitor (SCA)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: snyk monitor --all-projects --skip-unresolved --remote-repo-url="https://github.com/${{ github.repository }}"
-
-      - name: Snyk Code report (SAST)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: snyk code test --report --project-name="vuln-lab-code" --remote-repo-url="https://github.com/${{ github.repository }}"
-        continue-on-error: true
+      # Este workflow NO publica en el panel de Snyk (ni snyk monitor ni --report):
+      # el panel se alimenta de la importación del repo con la integración de GitHub,
+      # que deja Code Analysis y SCA bajo un único target. Publicar también desde la
+      # CLI crearía targets duplicados.
 
       # Resultados en la pestaña Security de GitHub
       - uses: github/codeql-action/upload-sarif@v4
