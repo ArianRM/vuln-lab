@@ -41,16 +41,15 @@ jobs:
         run: snyk test --all-projects --skip-unresolved --json-file-output=snyk-sca.json
         continue-on-error: true
 
-      # Solo en main: guarda una foto del proyecto en el panel de Snyk
-      - name: Snyk monitor
+      # Solo en main: publica SCA y SAST en el panel de Snyk.
+      # Los dos usan la misma --remote-repo-url para quedar bajo un único target.
+      - name: Snyk monitor (SCA)
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: snyk monitor --all-projects --skip-unresolved
+        run: snyk monitor --all-projects --skip-unresolved --remote-repo-url="https://github.com/${{ github.repository }}"
 
-      # Fuera de los PRs: publica también los hallazgos SAST en el panel de Snyk
-      # (snyk monitor solo sube dependencias; snyk code test sin --report solo deja el log)
-      - name: Snyk Code report
-        if: github.event_name != 'pull_request'
-        run: snyk code test --report --project-name="vuln-lab-code" --target-reference="${{ github.ref_name }}"
+      - name: Snyk Code report (SAST)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: snyk code test --report --project-name="vuln-lab-code" --remote-repo-url="https://github.com/${{ github.repository }}"
         continue-on-error: true
 
       # Resultados en la pestaña Security de GitHub

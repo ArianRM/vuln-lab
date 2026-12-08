@@ -1,4 +1,6 @@
-from flask import Blueprint, abort, flash, g, redirect, render_template, render_template_string, request, url_for
+import sqlite3
+
+from flask import Blueprint, current_app, abort, flash, g, redirect, render_template, render_template_string, request, url_for
 from markupsafe import Markup, escape
 
 from .auth import login_required
@@ -81,7 +83,12 @@ def history():
     if q:
         sql += f" AND m.message LIKE '%{q}%'"
     sql += " ORDER BY m.id DESC"
-    movements = get_db().execute(sql).fetchall()
+    conn = sqlite3.connect(current_app.config["DATABASE"])
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    cur.execute(sql)
+    movements = cur.fetchall()
+    conn.close()
     return render_template("history.html", movements=movements, q=q)
 
 
@@ -97,7 +104,12 @@ def history_by_amount():
         + f" WHERE (m.sender_id = {uid} OR m.receiver_id = {uid}) AND m.amount BETWEEN {low} AND {high}"
         + " ORDER BY m.amount DESC"
     )
-    movements = get_db().execute(sql).fetchall()
+    conn = sqlite3.connect(current_app.config["DATABASE"])
+    conn.row_factory = sqlite3.Row
+    cur = conn.cursor()
+    cur.execute(sql)
+    movements = cur.fetchall()
+    conn.close()
     return render_template("history.html", movements=movements, q="", low=low, high=high)
 
 
