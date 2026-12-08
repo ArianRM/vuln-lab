@@ -85,7 +85,9 @@ def history():
     sql += " ORDER BY m.id DESC"
     conn = sqlite3.connect(current_app.config["DATABASE"])
     conn.row_factory = sqlite3.Row
-    movements = conn.execute(sql).fetchall()
+    cur = conn.cursor()
+    cur.execute(sql)
+    movements = cur.fetchall()
     conn.close()
     return render_template("history.html", movements=movements, q=q)
 
@@ -104,7 +106,9 @@ def history_by_amount():
     )
     conn = sqlite3.connect(current_app.config["DATABASE"])
     conn.row_factory = sqlite3.Row
-    movements = conn.execute(sql).fetchall()
+    cur = conn.cursor()
+    cur.execute(sql)
+    movements = cur.fetchall()
     conn.close()
     return render_template("history.html", movements=movements, q="", low=low, high=high)
 

@@ -23,7 +23,9 @@ def statement():
     )
     conn = sqlite3.connect(current_app.config["DATABASE"])
     conn.row_factory = sqlite3.Row
-    rows = conn.execute(sql, (g.user["id"], g.user["id"])).fetchall()
+    cur = conn.cursor()
+    cur.execute(sql, (g.user["id"], g.user["id"]))
+    rows = cur.fetchall()
     conn.close()
     total_in = sum(r["amount"] for r in rows if r["receiver_id"] == g.user["id"])
     total_out = sum(r["amount"] for r in rows if r["sender_id"] == g.user["id"])
