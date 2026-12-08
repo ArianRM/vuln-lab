@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="page-title">Concurso navideño 🎄</h2>
+<div class="card">
+  <p class="muted">Los que más chaskean con mensajes de la campaña <strong>“{{ campana }}”</strong> entran al sorteo de S/ 500.</p>
+</div>
+<div class="card list">
+  {% for r in rows %}
+  <div class="mov">
+    <span class="dot in">{{ loop.index }}</span>
+    <span class="who"><strong>{{ r['name'] }}</strong><small>{{ r['envios'] }} envío(s)</small></span>
+    <span class="amt in">{{ r['total']|soles }}</span>
+  </div>
+  {% else %}
+  <p class="muted center">Aún nadie participa. ¡Sé el primero!</p>
+  {% endfor %}
+</div>
+{% endblock %}

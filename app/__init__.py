@@ -20,9 +20,9 @@ def create_app():
     db.init_db(app.config["DATABASE"])
     app.teardown_appcontext(db.close_db)
 
-    from . import admin, auth, contacts, profile, receipts, reports, wallet
+    from . import admin, auth, contacts, contest, profile, receipts, reports, wallet
 
-    for module in (auth, wallet, receipts, profile, contacts, admin, reports):
+    for module in (auth, wallet, receipts, profile, contacts, admin, reports, contest):
         app.register_blueprint(module.bp)
 
     from .session_restore import restore_session
